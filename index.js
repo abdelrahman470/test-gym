@@ -3,7 +3,7 @@ import cors from 'cors';
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import planRoutes from "./routers/planRouter.js"
-// import exercisesRoutes from "./routers/exercisesRouter.js"
+import exercisesRoutes from "./routers/exercisesRouter.js"
 
 
 
@@ -25,7 +25,7 @@ app.use(express.json())
 //     console.log(`Failed to connect DB`,error);
 // })
 
-await mongoose.connect(process.env.DBURL,{serverSelectionTimeoutMS:5000}).
+await mongoose.connect("mongodb://127.0.0.1:27017/gym-app").
 then(()=>{
     console.log(`DB Connection ${process.env.DBURL}`);
 }).catch((error)=>{
@@ -43,7 +43,7 @@ app.get("/",(req,res,next)=>{
 
 // plans & exercises end-points
 app.use("/api/plans", planRoutes)
-// app.use("/api/exercises",exercisesRoutes)
+app.use("/api/exercises", exercisesRoutes)
 
 
 app.use("{/*demo}",(req,res,next)=>{

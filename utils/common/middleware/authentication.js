@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
-import UserModel from "../../models/user.model.js";
+// [plan-exercise] fixed the path: it was "../../models" which points to utils/models (server crashed)
+import UserModel from "../../../models/user.model.js";
 import { AppError } from "./errorHandling.js";
 
 
